@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-display: "Fraunces", Georgia, serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink-800 antialiased;
+  }
+
+  /* Accessible focus ring for keyboard users across interactive elements. */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-cream rounded-md;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink-900;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Rich-text (TipTap / DB HTML) rendering for news, events, newsletters. */
+  .prose-shehjaar {
+    @apply text-ink-700 leading-relaxed;
+  }
+  .prose-shehjaar :where(h2) {
+    @apply mt-8 mb-3 text-2xl;
+  }
+  .prose-shehjaar :where(h3) {
+    @apply mt-6 mb-2 text-xl;
+  }
+  .prose-shehjaar :where(p) {
+    @apply my-4 text-lg;
+  }
+  .prose-shehjaar :where(ul) {
+    @apply my-4 list-disc pl-6;
+  }
+  .prose-shehjaar :where(ol) {
+    @apply my-4 list-decimal pl-6;
+  }
+  .prose-shehjaar :where(a) {
+    @apply text-brand-600 underline underline-offset-2;
+  }
+  .prose-shehjaar :where(strong) {
+    @apply text-ink-900 font-semibold;
+  }
+  .prose-shehjaar :where(blockquote) {
+    @apply border-l-4 border-brand-300 pl-4 italic text-ink-600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
