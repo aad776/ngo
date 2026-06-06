@@ -16,12 +16,20 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <PageHeader title="Our Gallery" subtitle="Moments that inspire us." />
+      <PageHeader
+        eyebrow="Moments"
+        title="Our Gallery"
+        subtitle="Moments of joy, dignity and community from across our centres."
+        accent="warm"
+        breadcrumb={[{ label: "Gallery" }]}
+      />
       <Section>
         {albums.map((album, i) => (
-          <div key={album.id} className="mb-14 last:mb-0">
-            <h2 className="mb-2 text-2xl font-semibold">{album.title}</h2>
-            {album.description && <p className="mb-6 text-ink-600">{album.description}</p>}
+          <div key={album.id} className="mb-16 last:mb-0">
+            <div className="mb-8 max-w-2xl">
+              <h2 className="font-display text-2xl font-bold sm:text-3xl">{album.title}</h2>
+              {album.description && <p className="mt-2 text-stone-600">{album.description}</p>}
+            </div>
             <GalleryGrid images={albumImages[i]} />
           </div>
         ))}

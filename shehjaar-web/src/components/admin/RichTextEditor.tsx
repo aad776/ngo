@@ -33,7 +33,7 @@ export function RichTextEditor({ name, defaultValue = "" }: { name: string; defa
       onClick={onClick}
       aria-label={label}
       aria-pressed={active}
-      className={cn("grid h-8 w-8 place-items-center rounded-lg text-ink-600 hover:bg-brand-50", active && "bg-brand-100 text-brand-700")}
+      className={cn("grid h-8 w-8 place-items-center rounded-lg text-stone-600 hover:bg-brand-50", active && "bg-brand-100 text-brand-700")}
     >
       {children}
     </button>

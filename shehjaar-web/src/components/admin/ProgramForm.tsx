@@ -71,7 +71,7 @@ export function ProgramForm({ program }: { program?: Program }) {
 
       <div className="flex gap-3">
         <Submit />
-        <Link href="/admin/programs" className="rounded-full border-2 border-brand-100 px-6 py-3 text-sm font-semibold text-ink-600">Cancel</Link>
+        <Link href="/admin/programs" className="rounded-full border-2 border-brand-100 px-6 py-3 text-sm font-semibold text-stone-600">Cancel</Link>
       </div>
     </form>
   );

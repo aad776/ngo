@@ -51,7 +51,7 @@ export default async function AdminDashboard() {
                 <Icon className="h-6 w-6 text-brand-500" aria-hidden />
                 <span className="text-3xl font-semibold">{count}</span>
               </div>
-              <p className="mt-3 text-sm font-medium text-ink-700">{label}</p>
+              <p className="mt-3 text-sm font-medium text-stone-700">{label}</p>
             </Panel>
           </Link>
         ))}

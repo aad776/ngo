@@ -36,11 +36,11 @@ export default function LoginPage() {
 
         <form action={action} className="space-y-4 rounded-2xl bg-white p-6 shadow-card">
           <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink-700">Email</label>
+            <label htmlFor="email" className="mb-1 block text-sm font-medium text-stone-700">Email</label>
             <input id="email" name="email" type="email" required className={field} />
           </div>
           <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-ink-700">Password</label>
+            <label htmlFor="password" className="mb-1 block text-sm font-medium text-stone-700">Password</label>
             <input id="password" name="password" type="password" required className={field} />
           </div>
           {state.message && <p role="alert" className="text-sm text-red-600">{state.message}</p>}

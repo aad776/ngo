@@ -4,58 +4,168 @@
 
 @layer base {
   :root {
-    --font-body: "Inter", system-ui, sans-serif;
-    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-display: "Playfair Display", Georgia, serif;
+
+    /* Warm palette tokens */
+    --color-bg: #FEFCF9;
+    --color-bg-muted: #F7F3ED;
+    --color-bg-warm: #FEF7ED;
+
+    --color-primary: #2A7D6B;
+    --color-accent: #D4915C;
+    --color-warm: #E06B50;
+
+    /* Scroll-driven progress bar */
+    --scroll-progress: 0;
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-cream text-ink-800 antialiased;
+    @apply bg-stone-50 text-stone-800 antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   }
 
-  /* Accessible focus ring for keyboard users across interactive elements. */
+  /* Accessible focus ring for keyboard users — warm accent */
   :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-cream rounded-md;
+    @apply outline-none ring-2 ring-accent-500/60 ring-offset-2 ring-offset-stone-50 rounded-md;
   }
 
   h1, h2, h3, h4 {
-    @apply font-display text-ink-900;
+    @apply font-display text-stone-900;
     text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight;
+  }
+
+  h2 {
+    @apply text-3xl sm:text-4xl font-bold leading-tight;
+  }
+
+  h3 {
+    @apply text-xl sm:text-2xl font-semibold;
+  }
+
+  /* Custom selection colors */
+  ::selection {
+    @apply bg-accent-200 text-stone-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-stone-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stone-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-stone-400;
   }
 }
 
 @layer components {
-  /* Rich-text (TipTap / DB HTML) rendering for news, events, newsletters. */
+  /* Rich-text (TipTap / DB HTML) rendering */
   .prose-shehjaar {
-    @apply text-ink-700 leading-relaxed;
+    @apply text-stone-700 leading-relaxed text-lg;
   }
   .prose-shehjaar :where(h2) {
-    @apply mt-8 mb-3 text-2xl;
+    @apply mt-10 mb-4 text-2xl sm:text-3xl font-bold;
   }
   .prose-shehjaar :where(h3) {
-    @apply mt-6 mb-2 text-xl;
+    @apply mt-8 mb-3 text-xl sm:text-2xl font-semibold;
   }
   .prose-shehjaar :where(p) {
-    @apply my-4 text-lg;
+    @apply my-5 text-lg leading-[1.8];
+  }
+  .prose-shehjaar :where(p:first-of-type)::first-letter {
+    @apply text-4xl font-display font-bold text-brand-600 float-left mr-2 mt-1;
   }
   .prose-shehjaar :where(ul) {
-    @apply my-4 list-disc pl-6;
+    @apply my-5 list-disc pl-6 space-y-2;
   }
   .prose-shehjaar :where(ol) {
-    @apply my-4 list-decimal pl-6;
+    @apply my-5 list-decimal pl-6 space-y-2;
   }
   .prose-shehjaar :where(a) {
-    @apply text-brand-600 underline underline-offset-2;
+    @apply text-brand-600 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-600 transition-colors;
   }
   .prose-shehjaar :where(strong) {
-    @apply text-ink-900 font-semibold;
+    @apply text-stone-900 font-semibold;
   }
   .prose-shehjaar :where(blockquote) {
-    @apply border-l-4 border-brand-300 pl-4 italic text-ink-600;
+    @apply border-l-4 border-accent-400 pl-6 py-2 italic text-stone-600 bg-accent-50/50 rounded-r-xl my-6;
   }
+  .prose-shehjaar :where(img) {
+    @apply rounded-2xl shadow-card my-8;
+  }
+
+  /* Gradient text utility */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-brand-500 to-accent-600;
+  }
+
+  /* Glass morphism */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-soft;
+  }
+
+  .glass-dark {
+    @apply bg-stone-900/70 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Animated link underline */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent-500 transition-all duration-300;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Warm input styles */
+  .input-warm {
+    @apply w-full rounded-2xl border-2 border-stone-200 bg-white px-5 py-3.5 text-stone-800
+      placeholder:text-stone-400 transition-all duration-200
+      focus:border-brand-500 focus:outline-none focus:shadow-[0_0_0_4px_rgba(42,125,107,0.1)]
+      hover:border-stone-300;
+  }
+
+  /* Decorative dot pattern */
+  .dot-pattern {
+    background-image: radial-gradient(circle, rgba(212, 145, 92, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Organic blob shapes */
+  .blob-shape {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+}
+
+@layer utilities {
+  /* Stagger animation delay utilities */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
 }
 
 @media (prefers-reduced-motion: reduce) {

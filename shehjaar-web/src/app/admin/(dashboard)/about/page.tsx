@@ -7,11 +7,11 @@ export default async function AdminAboutPage() {
   return (
     <>
       <AdminHeader title="About" description="Edit the organisation description, mission, vision and values." />
-      <Panel className="mb-6 space-y-3 text-sm text-ink-600">
-        <p><strong className="text-ink-800">Description:</strong> {about.description}</p>
-        <p><strong className="text-ink-800">Mission:</strong> {about.mission}</p>
-        <p><strong className="text-ink-800">Vision:</strong> {about.vision}</p>
-        <p><strong className="text-ink-800">Values:</strong> {about.values.map((v) => v.title).join(", ")}</p>
+      <Panel className="mb-6 space-y-3 text-sm text-stone-600">
+        <p><strong className="text-stone-800">Description:</strong> {about.description}</p>
+        <p><strong className="text-stone-800">Mission:</strong> {about.mission}</p>
+        <p><strong className="text-stone-800">Vision:</strong> {about.vision}</p>
+        <p><strong className="text-stone-800">Values:</strong> {about.values.map((v) => v.title).join(", ")}</p>
       </Panel>
       <ModuleScaffold
         title="About editor"

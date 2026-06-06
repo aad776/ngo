@@ -16,7 +16,7 @@ export default async function AdminNewslettersPage() {
       />
       <Panel className="p-0">
         <table className="w-full text-sm">
-          <thead className="border-b border-brand-100 text-left text-xs uppercase tracking-wide text-ink-500">
+          <thead className="border-b border-brand-100 text-left text-xs uppercase tracking-wide text-stone-500">
             <tr>
               <th className="px-5 py-3">Title</th>
               <th className="px-5 py-3">Issue</th>
@@ -29,8 +29,8 @@ export default async function AdminNewslettersPage() {
             {items.map((n) => (
               <tr key={n.id} className="border-b border-brand-50 last:border-0">
                 <td className="px-5 py-3 font-medium">{n.title}</td>
-                <td className="px-5 py-3 text-ink-500">{n.issue_number ?? "—"}</td>
-                <td className="px-5 py-3 text-ink-500">{n.published_at ? format(new Date(n.published_at), "d MMM yyyy") : "—"}</td>
+                <td className="px-5 py-3 text-stone-500">{n.issue_number ?? "—"}</td>
+                <td className="px-5 py-3 text-stone-500">{n.published_at ? format(new Date(n.published_at), "d MMM yyyy") : "—"}</td>
                 <td className="px-5 py-3"><StatusBadge status={n.status} /></td>
                 <td className="px-5 py-3">
                   <div className="flex justify-end gap-3">

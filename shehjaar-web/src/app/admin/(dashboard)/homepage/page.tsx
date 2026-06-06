@@ -8,11 +8,11 @@ export default async function AdminHomepagePage() {
     <>
       <AdminHeader title="Homepage" description="Edit the hero, mission statement and homepage imagery." />
       <Panel className="mb-6">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-ink-500">Current hero</h2>
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-stone-500">Current hero</h2>
         <p className="font-display text-xl">{hero.title}</p>
-        <p className="mt-1 text-sm text-ink-600">{hero.subtitle}</p>
-        <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-ink-500">Mission</p>
-        <p className="text-sm text-ink-600">{mission.statement}</p>
+        <p className="mt-1 text-sm text-stone-600">{hero.subtitle}</p>
+        <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-stone-500">Mission</p>
+        <p className="text-sm text-stone-600">{mission.statement}</p>
       </Panel>
       <ModuleScaffold
         title="Homepage editor"

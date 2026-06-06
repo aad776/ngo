@@ -16,7 +16,7 @@ export default async function AdminEventsPage() {
       />
       <Panel className="p-0">
         <table className="w-full text-sm">
-          <thead className="border-b border-brand-100 text-left text-xs uppercase tracking-wide text-ink-500">
+          <thead className="border-b border-brand-100 text-left text-xs uppercase tracking-wide text-stone-500">
             <tr>
               <th className="px-5 py-3">Title</th>
               <th className="px-5 py-3">Date</th>
@@ -28,7 +28,7 @@ export default async function AdminEventsPage() {
             {events.map((e) => (
               <tr key={e.id} className="border-b border-brand-50 last:border-0">
                 <td className="px-5 py-3 font-medium">{e.title}</td>
-                <td className="px-5 py-3 text-ink-500">{e.starts_at ? format(new Date(e.starts_at), "d MMM yyyy") : "—"}</td>
+                <td className="px-5 py-3 text-stone-500">{e.starts_at ? format(new Date(e.starts_at), "d MMM yyyy") : "—"}</td>
                 <td className="px-5 py-3"><StatusBadge status={e.status} /></td>
                 <td className="px-5 py-3">
                   <div className="flex justify-end gap-3">

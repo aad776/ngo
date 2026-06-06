@@ -28,8 +28,8 @@ export function ModuleScaffold({
         <ul className="divide-y divide-brand-50 rounded-xl border border-brand-100 bg-white">
           {rows.map((r) => (
             <li key={r.id} className="flex items-center justify-between px-4 py-3 text-sm">
-              <span className="font-medium text-ink-700">{r.label}</span>
-              {r.meta && <span className="text-xs text-ink-500">{r.meta}</span>}
+              <span className="font-medium text-stone-700">{r.label}</span>
+              {r.meta && <span className="text-xs text-stone-500">{r.meta}</span>}
             </li>
           ))}
         </ul>

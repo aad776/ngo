@@ -15,7 +15,7 @@ export default async function AdminProgramsPage() {
       />
       <Panel className="p-0">
         <table className="w-full text-sm">
-          <thead className="border-b border-brand-100 text-left text-xs uppercase tracking-wide text-ink-500">
+          <thead className="border-b border-brand-100 text-left text-xs uppercase tracking-wide text-stone-500">
             <tr>
               <th className="px-5 py-3">Title</th>
               <th className="px-5 py-3">Order</th>
@@ -27,7 +27,7 @@ export default async function AdminProgramsPage() {
             {programs.map((p) => (
               <tr key={p.id} className="border-b border-brand-50 last:border-0">
                 <td className="px-5 py-3 font-medium">{p.title}</td>
-                <td className="px-5 py-3 text-ink-500">{p.sort_order}</td>
+                <td className="px-5 py-3 text-stone-500">{p.sort_order}</td>
                 <td className="px-5 py-3"><StatusBadge status={p.status} /></td>
                 <td className="px-5 py-3">
                   <div className="flex justify-end gap-3">
