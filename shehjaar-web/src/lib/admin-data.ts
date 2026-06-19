@@ -8,7 +8,7 @@ import {
   fallbackVolunteer,
   fallbackImages,
 } from "@/lib/content/fallback";
-import type { Program, NewsArticle, EventItem, Newsletter, GalleryImage, VolunteerOpportunity } from "@/lib/types";
+import type { Program, NewsArticle, EventItem, EventType, Newsletter, GalleryImage, VolunteerOpportunity } from "@/lib/types";
 
 /**
  * Admin data fetchers — return ALL rows (any status), unlike the public layer.
@@ -43,11 +43,16 @@ export async function adminGetNews(id: string): Promise<NewsArticle | null> {
   return data ?? null;
 }
 
-export async function adminListEvents(): Promise<EventItem[]> {
+export async function adminListEvents(eventType?: EventType): Promise<EventItem[]> {
   const supabase = await createClient();
-  if (!supabase) return fallbackEvents;
-  const { data } = await supabase.from("events").select("*").order("starts_at", { ascending: false });
-  return data ?? fallbackEvents;
+  if (!supabase) {
+    return eventType ? fallbackEvents.filter((e) => e.event_type === eventType) : fallbackEvents;
+  }
+  let q = supabase.from("events").select("*").order("starts_at", { ascending: false });
+  if (eventType) q = q.eq("event_type", eventType);
+  const { data } = await q;
+  if (!data) return eventType ? fallbackEvents.filter((e) => e.event_type === eventType) : fallbackEvents;
+  return data;
 }
 
 export async function adminGetEvent(id: string): Promise<EventItem | null> {

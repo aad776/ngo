@@ -12,6 +12,7 @@ export type ContentStatus = "draft" | "published" | "archived";
 export type UserRole = "admin" | "editor" | "viewer";
 export type VolunteerAppStatus = "new" | "reviewing" | "accepted" | "declined";
 export type MessageStatus = "new" | "read" | "responded" | "spam";
+export type EventType = "regular" | "featured";
 
 // ---- Row shapes ------------------------------------------------------------
 // NOTE: these MUST be `type` aliases, not `interface`. supabase-js's GenericTable
@@ -23,7 +24,7 @@ type SiteSettingRow = { key: string; value: Record<string, unknown>; updated_at:
 type ProgramRow = { id: string; title: string; slug: string; summary: string | null; description: string | null; icon: string | null; cover_url: string | null; sort_order: number; status: ContentStatus; published_at: string | null; created_at: string; updated_at: string };
 type GalleryAlbumRow = { id: string; title: string; slug: string; description: string | null; cover_url: string | null; sort_order: number; status: ContentStatus; created_at: string; updated_at: string };
 type GalleryImageRow = { id: string; album_id: string | null; image_url: string; storage_path: string | null; caption: string | null; alt_text: string | null; sort_order: number; created_at: string };
-type EventRow = { id: string; title: string; slug: string; summary: string | null; body: string | null; location: string | null; starts_at: string | null; ends_at: string | null; cover_url: string | null; status: ContentStatus; published_at: string | null; created_at: string; updated_at: string };
+type EventRow = { id: string; title: string; slug: string; summary: string | null; body: string | null; location: string | null; starts_at: string | null; ends_at: string | null; cover_url: string | null; event_type: EventType; status: ContentStatus; published_at: string | null; created_at: string; updated_at: string };
 type NewsRow = { id: string; title: string; slug: string; excerpt: string | null; body: string | null; cover_url: string | null; author_id: string | null; status: ContentStatus; published_at: string | null; created_at: string; updated_at: string };
 type NewsletterRow = { id: string; title: string; slug: string; issue_number: number | null; summary: string | null; body: string | null; pdf_url: string | null; pdf_path: string | null; cover_url: string | null; status: ContentStatus; published_at: string | null; created_at: string; updated_at: string };
 type VolunteerOppRow = { id: string; title: string; slug: string; description: string | null; location: string | null; commitment: string | null; is_open: boolean; sort_order: number; status: ContentStatus; created_at: string; updated_at: string };
@@ -62,6 +63,7 @@ export interface Database {
     };
     Enums: {
       content_status: ContentStatus;
+      event_type: EventType;
       user_role: UserRole;
       volunteer_app_status: VolunteerAppStatus;
       message_status: MessageStatus;

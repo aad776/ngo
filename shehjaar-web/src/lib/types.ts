@@ -1,4 +1,5 @@
 import type { Database } from "./supabase/database.types";
+import type { EventType as _EventType } from "./supabase/database.types";
 
 type Tables = Database["public"]["Tables"];
 
@@ -6,6 +7,7 @@ export type Program = Tables["programs"]["Row"];
 export type GalleryAlbum = Tables["gallery_albums"]["Row"];
 export type GalleryImage = Tables["gallery_images"]["Row"];
 export type EventItem = Tables["events"]["Row"];
+export type EventType = _EventType;
 export type NewsArticle = Tables["news_articles"]["Row"];
 export type Newsletter = Tables["newsletters"]["Row"];
 export type VolunteerOpportunity = Tables["volunteer_opportunities"]["Row"];

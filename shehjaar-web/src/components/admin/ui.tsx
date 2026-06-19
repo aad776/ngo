@@ -38,6 +38,22 @@ export function StatusBadge({ status }: { status: string }) {
   );
 }
 
+export function EventTypeBadge({ type }: { type: string }) {
+  const isFeatured = type === "featured";
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium",
+        isFeatured
+          ? "bg-purple-50 text-purple-700"
+          : "bg-teal-50 text-teal-700",
+      )}
+    >
+      {isFeatured ? "★ Featured" : "↻ Regular"}
+    </span>
+  );
+}
+
 export function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
   return <div className={cn("rounded-2xl border border-brand-100 bg-white p-5 shadow-soft", className)}>{children}</div>;
 }

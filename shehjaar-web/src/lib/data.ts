@@ -16,6 +16,7 @@ import type {
   GalleryAlbum,
   GalleryImage,
   EventItem,
+  EventType,
   NewsArticle,
   Newsletter,
   VolunteerOpportunity,
@@ -83,6 +84,18 @@ export async function getEvents(): Promise<EventItem[]> {
     .eq("status", "published")
     .order("starts_at", { ascending: false });
   return data?.length ? data : fallbackEvents;
+}
+
+export async function getEventsByType(eventType: EventType): Promise<EventItem[]> {
+  const supabase = await createClient();
+  if (!supabase) return fallbackEvents.filter((e) => e.event_type === eventType);
+  const { data } = await supabase
+    .from("events")
+    .select("*")
+    .eq("status", "published")
+    .eq("event_type", eventType)
+    .order("starts_at", { ascending: false });
+  return data?.length ? data : fallbackEvents.filter((e) => e.event_type === eventType);
 }
 
 export async function getEventBySlug(slug: string): Promise<EventItem | null> {

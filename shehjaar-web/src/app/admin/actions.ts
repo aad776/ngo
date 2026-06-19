@@ -159,6 +159,7 @@ const eventSchema = z.object({
   body: z.string().optional(),
   location: z.string().optional(),
   cover_url: z.string().optional(),
+  event_type: z.enum(["regular", "featured"]).default("regular"),
   status: statusEnum.default("draft"),
 });
 
@@ -170,7 +171,7 @@ export async function saveEvent(_prev: ActionState, formData: FormData): Promise
   const parsed = eventSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid input." };
 
-  const { id, slug, status, cover_url, location, summary, body, ...rest } = parsed.data;
+  const { id, slug, status, cover_url, location, summary, body, event_type, ...rest } = parsed.data;
   const payload = {
     ...rest,
     summary: summary?.trim() || null,
@@ -180,6 +181,7 @@ export async function saveEvent(_prev: ActionState, formData: FormData): Promise
     starts_at: toIso(formData.get("starts_at")),
     ends_at: toIso(formData.get("ends_at")),
     slug: slug?.trim() ? slugify(slug) : slugify(rest.title),
+    event_type,
     status,
     published_at: nowIfPublished(status),
   };

@@ -33,10 +33,17 @@ export function EventForm({ event }: { event?: EventItem }) {
         <input id="title" name="title" required defaultValue={event?.title} className={fieldClass} />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label className={labelClass} htmlFor="slug">Slug (optional)</label>
           <input id="slug" name="slug" defaultValue={event?.slug} placeholder="auto from title" className={fieldClass} />
+        </div>
+        <div>
+          <label className={labelClass} htmlFor="event_type">Event Type</label>
+          <select id="event_type" name="event_type" defaultValue={event?.event_type ?? "regular"} className={fieldClass}>
+            <option value="regular">Regular Activity</option>
+            <option value="featured">Featured Event</option>
+          </select>
         </div>
         <div>
           <label className={labelClass} htmlFor="status">Status</label>
